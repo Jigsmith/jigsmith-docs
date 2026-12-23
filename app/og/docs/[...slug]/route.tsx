@@ -1,9 +1,16 @@
 import { source } from '@/lib/source';
 import { notFound } from 'next/navigation';
 import { generateOGImage } from 'fumadocs-ui/og';
-import { appName, getPageImageUrl } from '@/lib/shared';
+import { getPageImageUrl } from '@/lib/shared';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
 export const revalidate = false;
+
+// The card is always dark, so it uses the lockup and interface ink for dark backgrounds.
+const lockup = await readFile(join(process.cwd(), 'public/jigsmith-logo-dark.svg'), 'base64');
+const ink = '#efe8d6';
+const border = '#3d4472';
 
 export async function GET(_req: Request, { params }: RouteContext<'/og/docs/[...slug]'>) {
   const { slug } = await params;
@@ -13,7 +20,11 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/docs/[...
   return generateOGImage({
     title: page.data.title,
     description: page.data.description,
-    site: appName,
+    icon: (
+      <img src={`data:image/svg+xml;base64,${lockup}`} alt="Jigsmith" width={429} height={80} />
+    ),
+    primaryColor: border,
+    primaryTextColor: ink,
   });
 }
 

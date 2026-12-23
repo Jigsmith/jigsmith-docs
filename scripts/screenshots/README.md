@@ -13,7 +13,7 @@ Curated captures for the docs. Source of truth for *how* images get made.
 ## One-time setup
 
 ```bash
-# from this repo (exhibit-docs)
+# from this repo (jigsmith-docs)
 npm install
 npx playwright install chromium
 ```
@@ -25,7 +25,7 @@ every machine that captures runs `npx playwright install chromium` once.
 ## Run
 
 ```bash
-# terminal 1 — Exhibit (from the Exhibit checkout)
+# terminal 1 — Jigsmith (from the Jigsmith checkout)
 make build && ./bin/server
 # serves http://localhost:8080
 
@@ -34,11 +34,11 @@ npm run dev
 # serves http://localhost:3000
 
 # terminal 3 — capture
-EXHIBIT_URL=http://localhost:8080 DOCS_URL=http://localhost:3000 npm run screenshots
+JIGSMITH_URL=http://localhost:8080 DOCS_URL=http://localhost:3000 npm run screenshots
 ```
 
-`EXHIBIT_URL` / `DOCS_URL` override `screenshots.config.json`
-(`exhibitUrl` / `docsUrl`). Edit the config to add a shot:
+`JIGSMITH_URL` / `DOCS_URL` override `screenshots.config.json`
+(`jigsmithUrl` / `docsUrl`). Edit the config to add a shot:
 
 ```json
 { "name": "gallery-search", "path": "/search", "waitFor": "main" }
@@ -49,7 +49,7 @@ auth by default.
 
 ## Signed-in captures (storage state)
 
-Exhibit pages that require sign-in redirect to a login page when captured
+Jigsmith pages that require sign-in redirect to a login page when captured
 signed out — and the runner **fails** those shots instead of saving the
 login page (see fail-loud behavior).
 
@@ -59,21 +59,21 @@ To capture a signed-in page:
    codegen and sign in manually:
 
    ```bash
-   npx playwright codegen http://localhost:8080 --save-storage=scripts/screenshots/auth-exhibit.json
+   npx playwright codegen http://localhost:8080 --save-storage=scripts/screenshots/auth-jigsmith.json
    # sign in inside the opened browser, then close it
    ```
 
    or write a small login script that fills your credentials and calls
-   `context.storageState({ path: 'scripts/screenshots/auth-exhibit.json' })`.
+   `context.storageState({ path: 'scripts/screenshots/auth-jigsmith.json' })`.
 
 2. Reuse it — per shot or globally (paths resolve relative to the repo root):
 
    ```json
-   { "name": "gallery-mine", "path": "/", "waitFor": "main", "storageState": "scripts/screenshots/auth-exhibit.json" }
+   { "name": "gallery-mine", "path": "/", "waitFor": "main", "storageState": "scripts/screenshots/auth-jigsmith.json" }
    ```
 
    ```json
-   { "auth": { "storageState": "scripts/screenshots/auth-exhibit.json" } }
+   { "auth": { "storageState": "scripts/screenshots/auth-jigsmith.json" } }
    ```
 
    A per-shot `storageState` wins; otherwise the global `auth.storageState`
@@ -110,20 +110,20 @@ signals the docs images are incomplete.
 
 ## Verification status
 
-> Not yet verified end-to-end against a seeded Exhibit library. The runner
+> Not yet verified end-to-end against a seeded Jigsmith library. The runner
 > was hardened to fail loudly, but no full capture against a real gallery
 > (with PNGs on disk) has been completed in this repo yet.
 
 Manual verification steps:
 
-1. Seed a local Exhibit library with representative content.
-2. Start Exhibit (`./bin/server`) and the docs dev server (`npm run dev`).
+1. Seed a local Jigsmith library with representative content.
+2. Start Jigsmith (`./bin/server`) and the docs dev server (`npm run dev`).
 3. Run `npm run screenshots` — expect `summary: N passed, 0 failed` and
    exit 0, with one PNG per config entry in `public/screenshots/`.
-4. If Exhibit requires sign-in, create `auth-exhibit.json` per the runbook
+4. If Jigsmith requires sign-in, create `auth-jigsmith.json` per the runbook
    above first; without it, signed-in shots fail with a login-redirect
    error (by design).
-5. Confirm the failure mode is loud: stop the Exhibit server and re-run —
+5. Confirm the failure mode is loud: stop the Jigsmith server and re-run —
    expect `FAIL` lines and exit code 1, not a silent success.
 
 ## Rules

@@ -1,13 +1,13 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'Exhibit Docs';
+export const appName = 'Jigsmith Docs';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
 // fill this with your actual GitHub info, for example:
 export const gitConfig = {
   user: 'momja',
-  repo: 'exhibit-docs',
+  repo: 'jigsmith-docs',
   branch: 'main',
 };
 

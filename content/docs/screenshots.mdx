@@ -15,7 +15,7 @@ Pages can use placeholders such as `/screenshots/gallery-empty.svg` until you ha
 
 You'll find the capture tools in `scripts/screenshots/`.
 
-- In `screenshots.config.json`, set which Exhibit and docs pages to capture, the viewport, and the output directory. For signed-in pages, you can set `auth.storageState` for the whole run or `storageState` for an individual shot.
+- In `screenshots.config.json`, set which Jigsmith and docs pages to capture, the viewport, and the output directory. For signed-in pages, you can set `auth.storageState` for the whole run or `storageState` for an individual shot.
 - `capture.mjs` reads the config, visits each route in Playwright Chromium, and writes PNGs to `public/screenshots/`. It exits with status 1 if any shot fails.
 - `README.md` in the same folder has the full runbook.
 
@@ -25,24 +25,24 @@ npm install
 npx playwright install chromium
 
 # Start both servers before capturing.
-#   Exhibit: ./bin/server   (in momja/Exhibit, :8080)
+#   Jigsmith: ./bin/server   (in momja/Jigsmith, :8080)
 #   Docs:    npm run dev    (here, :3000)
 
-EXHIBIT_URL=http://localhost:8080 DOCS_URL=http://localhost:3000 npm run screenshots
+JIGSMITH_URL=http://localhost:8080 DOCS_URL=http://localhost:3000 npm run screenshots
 ```
 
 ## Signed-in captures
 
-You can capture the public docs pages while signed out. If an Exhibit page redirects to sign-in, the runner marks that shot as failed and records the expected and actual URLs. It skips saving the login page.
+You can capture the public docs pages while signed out. If a Jigsmith page redirects to sign-in, the runner marks that shot as failed and records the expected and actual URLs. It skips saving the login page.
 
 Sign in through a visible browser window once to create a storage-state file. You can reuse it for one shot or the whole run. See `scripts/screenshots/README.md` for the full steps.
 
 ```bash
-npx playwright codegen http://localhost:8080 --save-storage=scripts/screenshots/auth-exhibit.json
+npx playwright codegen http://localhost:8080 --save-storage=scripts/screenshots/auth-jigsmith.json
 ```
 
 ```json
-{ "name": "gallery-mine", "path": "/", "waitFor": "main", "storageState": "scripts/screenshots/auth-exhibit.json" }
+{ "name": "gallery-mine", "path": "/", "waitFor": "main", "storageState": "scripts/screenshots/auth-jigsmith.json" }
 ```
 
 Keep the storage-state file out of the repository. It contains session cookies.
@@ -61,9 +61,9 @@ A shot fails if any of these happen:
 
 ## Verification status
 
-End-to-end verification against a seeded Exhibit library is still pending.
+End-to-end verification against a seeded Jigsmith library is still pending.
 
-1. Seed a local Exhibit library, start both servers, and run `npm run screenshots`. Expect one PNG per config entry and a summary of `0 failed`.
+1. Seed a local Jigsmith library, start both servers, and run `npm run screenshots`. Expect one PNG per config entry and a summary of `0 failed`.
 2. Stop both servers and run the same command again. Expect `FAIL` lines and exit status 1.
 
 ## Conventions

@@ -2,7 +2,7 @@
  * Capture screenshots for the docs.
  *
  * Usage:
- *   EXHIBIT_URL=http://localhost:8080 DOCS_URL=http://localhost:3000 npm run screenshots
+ *   JIGSMITH_URL=http://localhost:8080 DOCS_URL=http://localhost:3000 npm run screenshots
  *
  * Reads ./screenshots.config.json, visits each route with Playwright Chromium,
  * and writes PNG files into ../../public/screenshots/.
@@ -17,8 +17,8 @@
  *   npx playwright install chromium        # browsers are environment-specific,
  *                                          # never vendored via npm
  *
- * Exhibit server and docs dev server must already be running
- * (`./bin/server` in Exhibit, `npm run dev` here).
+ * Jigsmith server and docs dev server must already be running
+ * (`./bin/server` in Jigsmith, `npm run dev` here).
  *
  * Auth (optional, per-shot or global):
  *   shots can set `storageState: "<path>"`, or the config can set a global
@@ -41,7 +41,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const configPath = join(root, 'scripts', 'screenshots', 'screenshots.config.json');
 const config = JSON.parse(readFileSync(configPath, 'utf8'));
 
-const exhibitBase = process.env.EXHIBIT_URL ?? config.exhibitUrl;
+const jigsmithBase = process.env.JIGSMITH_URL ?? config.jigsmithUrl;
 const docsBase = process.env.DOCS_URL ?? config.docsUrl;
 const outDir = join(root, config.outDir);
 mkdirSync(outDir, { recursive: true });
@@ -76,7 +76,7 @@ try {
 const results = [];
 
 for (const shot of config.shots) {
-  const base = shot.base === 'docs' ? docsBase : exhibitBase;
+  const base = shot.base === 'docs' ? docsBase : jigsmithBase;
   const url = `${base}${shot.path}`;
   const out = join(outDir, `${shot.name}.png`);
   const label = `${shot.name} (${url})`;
