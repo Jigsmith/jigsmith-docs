@@ -2,9 +2,13 @@ import type { Metadata } from 'next';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import './global.css';
 import { Inter } from 'next/font/google';
+import { appName } from '@/lib/shared';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://github.com/momja/exhibit-docs'),
+  title: { default: appName, template: `%s | ${appName}` },
+  description: 'How to use Jigsmith: save, organize, open and share small web tools.',
+  // Social-card image URLs are resolved against this origin.
+  metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3000'),
 };
 
 const inter = Inter({

@@ -1,6 +1,11 @@
-# Exhibit Docs
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/jigsmith-logo-dark.svg">
+  <img src="public/jigsmith-logo.svg" alt="Jigsmith" width="360">
+</picture>
 
-Fumadocs site covering how [Exhibit](https://github.com/momja/Exhibit) works.
+# Jigsmith Docs
+
+Fumadocs site covering how [Jigsmith](https://github.com/momja/Jigsmith) works.
 Seeded small: core mental model, quickstart, gallery workflows, and a
 screenshot framework.
 
@@ -12,10 +17,14 @@ npm run dev
 # open http://localhost:3000/docs
 ```
 
-## Content (end-user guides — how to USE Exhibit, not host it)
+When deploying, set `SITE_URL` at build time to the site's public origin,
+including `https://`, so that social-card images load. Without it, their URLs
+point to `http://localhost:3000`.
+
+## Content (end-user guides — how to USE Jigsmith, not host it)
 
 - `content/docs/index.mdx` — user guide landing
-- `content/docs/what-is-exhibit.mdx` — basic ideas in plain language
+- `content/docs/what-is-jigsmith.mdx` — basic ideas in plain language
 - `content/docs/tour.mdx` — sign in, spaces, cards, search, mini-tour
 - `content/docs/add.mdx` — the New page: Build with agent / Paste HTML / From URL
 - `content/docs/find.mdx` — search, stars, tags, collections, Activity, Shared
@@ -36,10 +45,10 @@ See `scripts/screenshots/README.md`. TL;DR:
 ```bash
 npm i -D playwright
 npx playwright install chromium
-EXHIBIT_URL=http://localhost:8080 DOCS_URL=http://localhost:3000 npm run screenshots
+JIGSMITH_URL=http://localhost:8080 DOCS_URL=http://localhost:3000 npm run screenshots
 ```
 
 ## Source of truth
 
-Long-form spec stays in `momja/Exhibit` (`README.md`, `docs/`). These pages are
+Long-form spec stays in `momja/Jigsmith` (`README.md`, `docs/`). These pages are
 the friendly on-ramp, not a fork.

@@ -24,3 +24,6 @@ yarn-error.log*
 .env*.local
 .vercel
 next-env.d.ts
+
+# screenshot sign-in state (session cookies)
+/scripts/screenshots/auth-*.json
