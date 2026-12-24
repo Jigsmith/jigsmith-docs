@@ -7,7 +7,8 @@ import { appName } from '@/lib/shared';
 export const metadata: Metadata = {
   title: { default: appName, template: `%s | ${appName}` },
   description: 'How to use Jigsmith: save, organize, open and share small web tools.',
-  metadataBase: new URL('https://github.com/momja/jigsmith-docs'),
+  // Social-card image URLs are resolved against this origin.
+  metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3000'),
 };
 
 const inter = Inter({

@@ -17,6 +17,10 @@ npm run dev
 # open http://localhost:3000/docs
 ```
 
+When deploying, set `SITE_URL` at build time to the site's public origin,
+including `https://`, so that social-card images load. Without it, their URLs
+point to `http://localhost:3000`.
+
 ## Content (end-user guides — how to USE Jigsmith, not host it)
 
 - `content/docs/index.mdx` — user guide landing
